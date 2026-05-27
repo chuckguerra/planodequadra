@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Quadra – Planejamento & Voz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E8720C;
+    --orange-light: #F5A04A;
+    --navy: #0D2B55;
+    --navy-mid: #1A3F75;
+    --teal: #4DC9C9;
+    --teal-dark: #2BA8A8;
+    --white: #FAFAF8;
+    --cream: #FFF6ED;
+    --gray: #6B7280;
+    --light: #F0F4F8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2rem;
+    background: rgba(13,43,85,0.96);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo { display: flex; align-items: center; gap: .6rem; }
+  .nav-logo svg { width: 36px; height: 36px; }
+  .nav-logo span {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    color: var(--white); font-size: 1.1rem; letter-spacing: -.02em;
+  }
+  .nav-cta {
+    background: var(--orange); color: var(--white);
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    padding: .55rem 1.4rem; border-radius: 50px; text-decoration: none;
+    font-size: .88rem; letter-spacing: .02em;
+    transition: background .2s, transform .15s;
+  }
+  .nav-cta:hover { background: var(--orange-light); transform: scale(1.04); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 5% 4rem;
+    gap: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 80% at 70% 50%, rgba(77,201,201,.12) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 50% at 10% 80%, rgba(232,114,12,.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-text { position: relative; z-index: 1; animation: fadeUp .8s ease both; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(77,201,201,.15); border: 1px solid rgba(77,201,201,.3);
+    color: var(--teal); border-radius: 50px; padding: .3rem .9rem;
+    font-size: .8rem; font-weight: 500; letter-spacing: .04em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-badge span { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); display: block; animation: pulse 2s infinite; }
+  .hero h1 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.1;
+    color: var(--white); margin-bottom: 1.2rem;
+  }
+  .hero h1 em { font-style: normal; color: var(--orange); }
+  .hero p {
+    color: rgba(255,255,255,.72); font-size: 1.05rem; line-height: 1.7;
+    max-width: 480px; margin-bottom: 2rem;
+  }
+  .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--orange); color: var(--white);
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    padding: .85rem 2rem; border-radius: 50px; text-decoration: none;
+    font-size: 1rem; transition: all .2s; display: inline-flex; align-items: center; gap: .5rem;
+  }
+  .btn-primary:hover { background: var(--orange-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,114,12,.4); }
+  .btn-secondary {
+    background: transparent; color: var(--white);
+    border: 1.5px solid rgba(255,255,255,.3);
+    font-family: 'Syne', sans-serif; font-weight: 600;
+    padding: .85rem 2rem; border-radius: 50px; text-decoration: none;
+    font-size: 1rem; transition: all .2s;
+  }
+  .btn-secondary:hover { border-color: var(--teal); color: var(--teal); }
+
+  .hero-visual {
+    position: relative; z-index: 1;
+    display: flex; justify-content: center; align-items: center;
+    animation: fadeUp .8s .2s ease both;
+  }
+  .phone-mockup {
+    width: 280px; height: 560px;
+    background: linear-gradient(145deg, #1E3A6E, #0D2B55);
+    border-radius: 40px; border: 2px solid rgba(255,255,255,.1);
+    box-shadow: 0 40px 80px rgba(0,0,0,.5), 0 0 0 8px rgba(77,201,201,.08);
+    display: flex; flex-direction: column;
+    overflow: hidden; position: relative;
+  }
+  .phone-notch {
+    width: 100px; height: 28px;
+    background: #0a1f3d; border-radius: 0 0 20px 20px;
+    margin: 0 auto; z-index: 1;
+  }
+  .phone-screen {
+    flex: 1; padding: 1.2rem 1rem;
+    display: flex; flex-direction: column; gap: .8rem;
+  }
+  .phone-header {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    color: var(--white); font-size: .85rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .phone-header .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+  .phone-card {
+    background: rgba(255,255,255,.07); border-radius: 14px;
+    padding: .8rem; border: 1px solid rgba(255,255,255,.1);
+  }
+  .phone-card-title { font-size: .7rem; color: var(--teal); font-weight: 600; margin-bottom: .3rem; text-transform: uppercase; letter-spacing: .06em; }
+  .phone-card-content { font-size: .78rem; color: rgba(255,255,255,.8); line-height: 1.4; }
+  .phone-tag {
+    display: inline-block; background: rgba(232,114,12,.2);
+    color: var(--orange-light); border-radius: 6px;
+    padding: .15rem .5rem; font-size: .65rem; font-weight: 600;
+    margin-top: .4rem;
+  }
+  .phone-pill-row { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .phone-pill {
+    background: rgba(77,201,201,.15); color: var(--teal);
+    border-radius: 50px; padding: .2rem .6rem; font-size: .65rem; font-weight: 500;
+  }
+  .court-icon {
+    width: 100%; height: 80px;
+    background: var(--orange); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .court-icon svg { width: 60px; opacity: .9; }
+  .orbit {
+    position: absolute; width: 500px; height: 500px;
+    border: 1px dashed rgba(77,201,201,.2); border-radius: 50%;
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    animation: spin 30s linear infinite;
+  }
+  .orbit-2 { width: 350px; height: 350px; animation-duration: 20s; animation-direction: reverse; border-color: rgba(232,114,12,.15); }
+
+  /* ── STATS ── */
+  .stats {
+    background: var(--cream);
+    padding: 4rem 5%;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap: 2rem;
+  }
+  .stat-item { text-align: center; }
+  .stat-number {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 2.8rem; color: var(--orange); line-height: 1;
+  }
+  .stat-label { color: var(--gray); font-size: .9rem; margin-top: .3rem; }
+
+  /* ── PROBLEMA ── */
+  .section { padding: 6rem 5%; }
+  .section-tag {
+    font-size: .75rem; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--orange);
+    margin-bottom: .8rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.2;
+    color: var(--navy); margin-bottom: 1rem;
+  }
+  .section-sub { color: var(--gray); font-size: 1rem; line-height: 1.7; max-width: 520px; }
+
+  .pain-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .pain-card {
+    background: var(--white); border-radius: 20px;
+    padding: 1.8rem; border: 1px solid #E5EAF0;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .pain-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(13,43,85,.1); }
+  .pain-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1rem;
+  }
+  .pain-icon.orange { background: rgba(232,114,12,.12); }
+  .pain-icon.navy { background: rgba(13,43,85,.1); }
+  .pain-icon.teal { background: rgba(77,201,201,.15); }
+  .pain-card h3 {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 1rem; margin-bottom: .5rem;
+  }
+  .pain-card p { color: var(--gray); font-size: .9rem; line-height: 1.6; }
+
+  /* ── SOLUCAO ── */
+  .solution { background: var(--navy); padding: 6rem 5%; }
+  .solution .section-title { color: var(--white); }
+  .solution .section-sub { color: rgba(255,255,255,.65); }
+  .solution .section-tag { color: var(--teal); }
+
+  .feature-list { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 3rem; }
+  .feature-item {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    background: rgba(255,255,255,.05); border-radius: 16px;
+    padding: 1.4rem; border: 1px solid rgba(255,255,255,.08);
+    transition: border-color .2s;
+  }
+  .feature-item:hover { border-color: rgba(77,201,201,.3); }
+  .feature-num {
+    flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px;
+    background: var(--orange); color: var(--white);
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: .85rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .feature-text h4 {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    color: var(--white); margin-bottom: .3rem;
+  }
+  .feature-text p { color: rgba(255,255,255,.6); font-size: .9rem; line-height: 1.6; }
+
+  .solution-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+
+  /* ── BEM-ESTAR ── */
+  .wellness { background: linear-gradient(135deg, #FFF6ED 0%, #FFF0E0 100%); padding: 6rem 5%; }
+  .wellness-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .wellness-cards { display: flex; flex-direction: column; gap: 1rem; }
+  .wellness-card {
+    background: var(--white); border-radius: 16px; padding: 1.4rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+    box-shadow: 0 2px 12px rgba(13,43,85,.07);
+    border-left: 3px solid transparent;
+    transition: border-color .2s;
+  }
+  .wellness-card:hover { border-left-color: var(--orange); }
+  .wellness-card .icon { font-size: 1.6rem; flex-shrink: 0; }
+  .wellness-card h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: .95rem; margin-bottom: .2rem; }
+  .wellness-card p { color: var(--gray); font-size: .88rem; line-height: 1.5; }
+
+  /* ── PREÇO ── */
+  .pricing { padding: 6rem 5%; text-align: center; background: var(--white); }
+  .pricing-cards {
+    display: flex; gap: 1.5rem; justify-content: center;
+    flex-wrap: wrap; margin-top: 3rem;
+  }
+  .pricing-card {
+    background: var(--white); border-radius: 24px; padding: 2.5rem 2rem;
+    border: 2px solid #E5EAF0; width: 300px;
+    transition: transform .2s, box-shadow .2s;
+    position: relative;
+  }
+  .pricing-card.featured {
+    background: var(--navy); border-color: var(--navy);
+    transform: scale(1.04);
+  }
+  .pricing-card:not(.featured):hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(13,43,85,.12); }
+  .popular-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--orange); color: var(--white);
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: .75rem; padding: .3rem 1rem; border-radius: 50px;
+    letter-spacing: .04em;
+  }
+  .pricing-plan {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: .85rem; text-transform: uppercase; letter-spacing: .1em;
+    color: var(--gray); margin-bottom: .5rem;
+  }
+  .featured .pricing-plan { color: var(--teal); }
+  .pricing-price {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 3rem; color: var(--navy); line-height: 1;
+    margin-bottom: .2rem;
+  }
+  .featured .pricing-price { color: var(--white); }
+  .pricing-period { color: var(--gray); font-size: .85rem; margin-bottom: 1.5rem; }
+  .featured .pricing-period { color: rgba(255,255,255,.5); }
+  .pricing-features { list-style: none; text-align: left; margin-bottom: 2rem; }
+  .pricing-features li {
+    display: flex; align-items: center; gap: .6rem;
+    padding: .5rem 0; font-size: .9rem;
+    border-bottom: 1px solid rgba(0,0,0,.05);
+    color: var(--navy);
+  }
+  .featured .pricing-features li { color: rgba(255,255,255,.8); border-bottom-color: rgba(255,255,255,.08); }
+  .pricing-features li::before {
+    content: '✓'; width: 20px; height: 20px; border-radius: 50%;
+    background: rgba(77,201,201,.2); color: var(--teal-dark);
+    font-size: .75rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .pricing-btn {
+    display: block; text-align: center; border-radius: 50px;
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    padding: .85rem; text-decoration: none; font-size: .95rem;
+    transition: all .2s;
+  }
+  .pricing-btn.outline {
+    border: 2px solid var(--navy); color: var(--navy);
+  }
+  .pricing-btn.outline:hover { background: var(--navy); color: var(--white); }
+  .pricing-btn.solid {
+    background: var(--orange); color: var(--white);
+  }
+  .pricing-btn.solid:hover { background: var(--orange-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,114,12,.4); }
+
+  /* ── DEPOIMENTOS ── */
+  .testimonials { background: var(--light); padding: 6rem 5%; }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .testimonial-card {
+    background: var(--white); border-radius: 20px; padding: 1.8rem;
+    box-shadow: 0 2px 12px rgba(13,43,85,.06);
+  }
+  .stars { color: var(--orange); font-size: 1.1rem; margin-bottom: .8rem; }
+  .testimonial-text { color: var(--navy); font-size: .95rem; line-height: 1.7; font-style: italic; margin-bottom: 1.2rem; }
+  .testimonial-author { display: flex; align-items: center; gap: .8rem; }
+  .author-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: .9rem;
+    color: var(--white);
+  }
+  .author-name { font-weight: 600; font-size: .9rem; }
+  .author-role { color: var(--gray); font-size: .8rem; }
+
+  /* ── FAQ ── */
+  .faq { padding: 6rem 5%; background: var(--white); }
+  .faq-grid { max-width: 720px; margin: 3rem auto 0; display: flex; flex-direction: column; gap: 1rem; }
+  .faq-item { border-radius: 14px; border: 1px solid #E5EAF0; overflow: hidden; }
+  .faq-q {
+    width: 100%; background: none; border: none; cursor: pointer;
+    padding: 1.2rem 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: .95rem;
+    color: var(--navy); text-align: left;
+  }
+  .faq-q .arrow { transition: transform .3s; font-size: .8rem; color: var(--orange); }
+  .faq-item.open .faq-q .arrow { transform: rotate(180deg); }
+  .faq-a { display: none; padding: 0 1.5rem 1.2rem; color: var(--gray); font-size: .9rem; line-height: 1.7; }
+  .faq-item.open .faq-a { display: block; }
+
+  /* ── CTA FINAL ── */
+  .cta-final {
+    background: linear-gradient(135deg, var(--navy) 0%, #1A3F75 100%);
+    padding: 7rem 5%; text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-final::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(77,201,201,.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-final h2 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3.2rem); color: var(--white);
+    margin-bottom: 1rem; position: relative;
+  }
+  .cta-final h2 em { font-style: normal; color: var(--orange); }
+  .cta-final p { color: rgba(255,255,255,.65); font-size: 1.05rem; margin-bottom: 2.5rem; position: relative; }
+  .cta-final .btn-primary { font-size: 1.05rem; padding: 1rem 2.4rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060F1E; color: rgba(255,255,255,.45);
+    padding: 2.5rem 5%; text-align: center; font-size: .85rem;
+  }
+  footer a { color: var(--teal); text-decoration: none; }
+
+  /* ── ANIMAÇÕES ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .3; }
+  }
+  @keyframes spin {
+    from { transform: translate(-50%,-50%) rotate(0deg); }
+    to { transform: translate(-50%,-50%) rotate(360deg); }
+  }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVO ── */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding: 6rem 5% 3rem; text-align: center; }
+    .hero p, .section-sub { max-width: 100%; }
+    .hero-buttons { justify-content: center; }
+    .hero-visual { display: none; }
+    .solution-layout, .wellness-layout { grid-template-columns: 1fr; }
+    .pricing-card.featured { transform: scale(1); }
+    nav { padding: 1rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="36" height="36" rx="8" fill="#E8720C"/>
+      <rect x="5" y="5" width="26" height="26" rx="4" fill="#E8720C" stroke="white" stroke-width="1.5"/>
+      <line x1="18" y1="5" x2="18" y2="31" stroke="white" stroke-width="1.5"/>
+      <circle cx="18" cy="18" r="5" stroke="white" stroke-width="1.5" fill="none"/>
+      <path d="M5 14 Q11 18 5 22" stroke="white" stroke-width="1.2" fill="none"/>
+      <path d="M31 14 Q25 18 31 22" stroke="white" stroke-width="1.2" fill="none"/>
+    </svg>
+    <span>Plano de Quadra</span>
+  </div>
+  <a href="#precos" class="nav-cta">Começar agora →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge"><span></span> Lançamento 2025</div>
+    <h1>O app feito para quem <em>ensina</em> com o corpo todo</h1>
+    <p>Currículos prontos, controle de turmas numerosas e cuidado com sua saúde vocal e física — tudo em um só lugar. Para professores de Educação Física que merecem mais apoio.</p>
+    <div class="hero-buttons">
+      <a href="#precos" class="btn-primary">Quero experimentar ↓</a>
+      <a href="#funcionalidades" class="btn-secondary">Ver como funciona</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="orbit"></div>
+    <div class="orbit orbit-2"></div>
+    <div class="phone-mockup">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="phone-header">
+          Plano de Quadra <div class="dot"></div>
+        </div>
+        <div class="court-icon">
+          <svg viewBox="0 0 60 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="56" height="46" rx="3" stroke="white" stroke-width="2" fill="none"/>
+            <line x1="30" y1="2" x2="30" y2="48" stroke="white" stroke-width="1.5"/>
+            <circle cx="30" cy="25" r="7" stroke="white" stroke-width="1.5" fill="none"/>
+            <path d="M2 15 Q14 25 2 35" stroke="white" stroke-width="1.5" fill="none"/>
+            <path d="M58 15 Q46 25 58 35" stroke="white" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+        <div class="phone-card">
+          <div class="phone-card-title">Aula de hoje</div>
+          <div class="phone-card-content">Voleibol iniciante — 6º ano<br>Turma de 38 alunos</div>
+          <div class="phone-tag">Sem materiais extras</div>
+        </div>
+        <div class="phone-card">
+          <div class="phone-card-title">Bem-estar vocal</div>
+          <div class="phone-card-content">3 exercícios de aquecimento antes da aula ✓</div>
+        </div>
+        <div class="phone-card">
+          <div class="phone-card-title">Habilidades trabalhadas</div>
+          <div class="phone-pill-row">
+            <span class="phone-pill">Coordenação</span>
+            <span class="phone-pill">Cooperação</span>
+            <span class="phone-pill">BNCC</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats reveal">
+  <div class="stat-item">
+    <div class="stat-number">87%</div>
+    <div class="stat-label">dos professores de EF relatam desgaste vocal</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">+35</div>
+    <div class="stat-label">alunos por turma em média no Brasil</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">4h</div>
+    <div class="stat-label">economizadas por semana no planejamento</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">100%</div>
+    <div class="stat-label">alinhado à BNCC</div>
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section class="section reveal">
+  <div class="section-tag">O problema real</div>
+  <h2 class="section-title">Você cuida de todos —<br>mas quem cuida de você?</h2>
+  <p class="section-sub">A realidade dos professores de Educação Física nas escolas públicas e privadas exige muito mais do que qualquer formação prepara.</p>
+  <div class="pain-grid">
+    <div class="pain-card">
+      <div class="pain-icon orange">🗣️</div>
+      <h3>Lesões vocais frequentes</h3>
+      <p>Gritar para alcançar 40 alunos em quadra aberta estraga a voz com o tempo. Ninguém te ensinou a proteger o principal instrumento de trabalho.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon navy">📚</div>
+      <h3>Planejamento sem suporte</h3>
+      <p>Montar planos de aula do zero, toda semana, para múltiplas turmas e faixas etárias consome tempo que você não tem.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon teal">👥</div>
+      <h3>Turmas imensas e agitadas</h3>
+      <p>Controlar 38, 40 alunos ao mesmo tempo, sem auxiliar e com recursos escassos, é estressante e exaustivo.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon orange">🏥</div>
+      <h3>Desgaste físico invisível</h3>
+      <p>Lesões musculares, posturais e articulares se acumulam silenciosamente ao longo dos anos de docência.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUÇÃO -->
+<section class="solution" id="funcionalidades">
+  <div class="solution-layout">
+    <div class="reveal">
+      <div class="section-tag">A solução</div>
+      <h2 class="section-title">Plano de Quadra — seu assistente inteligente na escola</h2>
+      <p class="section-sub">Um aplicativo móvel desenhado exclusivamente para professores de EF, combinando planejamento pedagógico e cuidado com a sua saúde.</p>
+    </div>
+    <div class="feature-list reveal">
+      <div class="feature-item">
+        <div class="feature-num">01</div>
+        <div class="feature-text">
+          <h4>Currículos prontos e adaptáveis</h4>
+          <p>Planos de aula completos para todas as faixas etárias, alinhados à BNCC, que exigem o mínimo de materiais.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-num">02</div>
+        <div class="feature-text">
+          <h4>Estratégias para turmas grandes</h4>
+          <p>Dinâmicas e formações pensadas para 30, 40 ou mais alunos, com foco em engajamento e controle de turma.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-num">03</div>
+        <div class="feature-text">
+          <h4>Saúde vocal com especialistas</h4>
+          <p>Orientações e exercícios de fonoaudiólogos para proteger sua voz — antes, durante e após as aulas.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-num">04</div>
+        <div class="feature-text">
+          <h4>Prevenção de lesões físicas</h4>
+          <p>Guias de fisioterapeutas para alongamento, postura correta e prevenção do desgaste corporal.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-num">05</div>
+        <div class="feature-text">
+          <h4>Registro e histórico de turmas</h4>
+          <p>Acompanhe o progresso de cada turma, registre observações e tenha tudo organizado no celular.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEM-ESTAR -->
+<section class="wellness reveal">
+  <div class="wellness-layout">
+    <div>
+      <div class="section-tag">Saúde docente</div>
+      <h2 class="section-title">Porque professor saudável ensina melhor</h2>
+      <p class="section-sub">O Plano de Quadra vai além do pedagógico. Integramos conteúdos de saúde elaborados por especialistas para que você cuide de si mesmo com a mesma dedicação que cuida dos seus alunos.</p>
+      <br>
+      <a href="#precos" class="btn-primary" style="display:inline-flex; margin-top:.5rem;">Quero cuidar de mim também →</a>
+    </div>
+    <div class="wellness-cards">
+      <div class="wellness-card">
+        <div class="icon">🎙️</div>
+        <div>
+          <h4>Saúde Vocal</h4>
+          <p>Técnicas de projeção de voz, hidratação adequada e exercícios de aquecimento desenvolvidos por fonoaudiólogos.</p>
+        </div>
+      </div>
+      <div class="wellness-card">
+        <div class="icon">🧘</div>
+        <div>
+          <h4>Saúde Postural</h4>
+          <p>Guias de fisioterapia para evitar lesões lombares, nos joelhos e nos ombros comuns na docência esportiva.</p>
+        </div>
+      </div>
+      <div class="wellness-card">
+        <div class="icon">🧠</div>
+        <div>
+          <h4>Saúde Mental</h4>
+          <p>Dicas para reduzir o estresse, organizar melhor a semana e evitar o burnout docente.</p>
+        </div>
+      </div>
+      <div class="wellness-card">
+        <div class="icon">📅</div>
+        <div>
+          <h4>Rotina Sustentável</h4>
+          <p>Templates de planejamento semanal que reduzem a sobrecarga e aumentam sua energia para as aulas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREÇOS -->
+<section class="pricing reveal" id="precos">
+  <div class="section-tag">Planos</div>
+  <h2 class="section-title">Investimento acessível,<br>transformação real</h2>
+  <p class="section-sub" style="margin: 0 auto 0; text-align:center;">Comece gratuitamente e evolua quando quiser. Sem contratos longos, cancele quando precisar.</p>
+  <div class="pricing-cards">
+
+    <div class="pricing-card">
+      <div class="pricing-plan">Gratuito</div>
+      <div class="pricing-price">R$0</div>
+      <div class="pricing-period">para sempre</div>
+      <ul class="pricing-features">
+        <li>5 planos de aula por mês</li>
+        <li>Guia de saúde vocal básico</li>
+        <li>2 faixas etárias disponíveis</li>
+        <li>Acesso ao app mobile</li>
+      </ul>
+      <a href="#" class="pricing-btn outline">Baixar grátis</a>
+    </div>
+
+    <div class="pricing-card featured">
+      <div class="popular-badge">⭐ Mais popular</div>
+      <div class="pricing-plan">Professor</div>
+      <div class="pricing-price">R$19</div>
+      <div class="pricing-period">/mês • cancele quando quiser</div>
+      <ul class="pricing-features">
+        <li>Planos de aula ilimitados</li>
+        <li>Todas as faixas etárias</li>
+        <li>Saúde vocal + fisica completa</li>
+        <li>Estratégias para turmas grandes</li>
+        <li>Histórico e registro de turmas</li>
+        <li>Atualizações constantes</li>
+      </ul>
+      <a href="#" class="pricing-btn solid">Assinar agora →</a>
+    </div>
+
+    <div class="pricing-card">
+      <div class="pricing-plan">Escola</div>
+      <div class="pricing-price">R$79</div>
+      <div class="pricing-period">/mês • até 10 professores</div>
+      <ul class="pricing-features">
+        <li>Tudo do plano Professor</li>
+        <li>Até 10 professores</li>
+        <li>Painel da coordenação</li>
+        <li>Relatórios de uso</li>
+        <li>Suporte prioritário</li>
+      </ul>
+      <a href="#" class="pricing-btn outline">Falar com equipe</a>
+    </div>
+
+  </div>
+  <p style="margin-top:2rem; color:var(--gray); font-size:.88rem;">💳 Pagamento seguro via cartão ou PIX &nbsp;·&nbsp; 🔒 Dados protegidos &nbsp;·&nbsp; 📱 iOS e Android</p>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="testimonials reveal">
+  <div style="text-align:center;">
+    <div class="section-tag">Depoimentos</div>
+    <h2 class="section-title">O que os professores dizem</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Finalmente um app que entende a nossa realidade. Antes gastava horas no domingo montando plano de aula. Agora em 10 minutos está pronto e ainda alinhado à BNCC."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:var(--orange);">CM</div>
+        <div>
+          <div class="author-name">Carla Mendes</div>
+          <div class="author-role">Prof. EF • Escola Pública • Recife</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"A parte de saúde vocal me salvou. Eu mal conseguia terminar a semana com a voz inteira. Com os exercícios do app, a diferença foi sentida na primeira semana."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:var(--navy);">RS</div>
+        <div>
+          <div class="author-name">Ricardo Santos</div>
+          <div class="author-role">Prof. EF • Colégio Particular • Salvador</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Tenho turmas de 42 alunos. As estratégias para turmas grandes do app mudaram completamente como eu conduzo minhas aulas. Muito mais organizado e menos estressante."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:var(--teal-dark);">AP</div>
+        <div>
+          <div class="author-name">Ana Paula Costa</div>
+          <div class="author-role">Prof. EF • Rede Municipal • Fortaleza</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq reveal">
+  <div style="text-align:center;">
+    <div class="section-tag">Dúvidas</div>
+    <h2 class="section-title">Perguntas frequentes</h2>
+  </div>
+  <div class="faq-grid">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        O app funciona sem internet? <span class="arrow">▼</span>
+      </button>
+      <div class="faq-a">Sim! Os planos de aula já baixados ficam disponíveis offline. Você pode acessar seu conteúdo mesmo sem conexão, perfeito para escolas com sinal instável.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Os planos de aula são mesmo alinhados à BNCC? <span class="arrow">▼</span>
+      </button>
+      <div class="faq-a">Sim. Todos os currículos foram desenvolvidos por educadores especialistas e revisados para garantir conformidade com a Base Nacional Comum Curricular, indicando as competências e habilidades trabalhadas em cada aula.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Posso cancelar a assinatura quando quiser? <span class="arrow">▼</span>
+      </button>
+      <div class="faq-a">Com certeza. Não há fidelidade ou multa por cancelamento. Você cancela diretamente pelo app com apenas alguns toques e não é cobrado no mês seguinte.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        O app está disponível para iOS e Android? <span class="arrow">▼</span>
+      </button>
+      <div class="faq-a">Sim, o Plano de Quadra está disponível na App Store (iPhone) e na Google Play Store (Android). Um único login para ambas as plataformas.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Quando o app estará disponível? <span class="arrow">▼</span>
+      </button>
+      <div class="faq-a">Estamos em fase de validação e lançamento. Cadastre-se agora para receber acesso antecipado com condições especiais e fazer parte da comunidade que vai moldar o produto.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <h2>Pronto para ensinar com <em>mais energia</em><br>e menos desgaste?</h2>
+  <p>Junte-se aos professores que já estão transformando sua rotina na quadra.</p>
+  <a href="#precos" class="btn-primary">Começar gratuitamente →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Plano de Quadra · <a href="mailto:contato@planodequadra.com.br">contato@planodequadra.com.br</a> · <a href="#">Política de Privacidade</a> · <a href="#">Termos de Uso</a></p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // FAQ toggle
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
